@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPMS | SUKTAIL UNION PARISHAD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Splide CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+    />
+
+    <!-- Optional: Default Theme -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/themes/splide-default.min.css"
+    />
+
+    <link rel="stylesheet" href="/assets/style/global.css" />
+  </head>
+  <body class="font-inter">
+    <!-- top bar -->
+    <div class="top-bar">
+      <div class="container mx-auto md:px-4 px-2 max-w-screen-xl">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="w-full flex justify-end md:hidden">
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden p-2 text-black"
+              aria-label="Open mobile menu"
+              title="Open mobile menu"
+            >
+              <!-- Hamburger Icon -->
+              <svg
+                id="hamburger-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="white"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+
+              <!-- Close Icon -->
+              <svg
+                id="close-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 hidden"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-col md:flex-row items-center gap-10">
+            <img
+              src="/assets/images/logo/govt-bd-logo.png"
+              class="govt-logo"
+              alt=""
+            />
+            <div class="text-white text-center md:text-left">
+              <h1 class="md:text-[25px] font-semibold">
+                SUKTAIL UNION PARISHAD
+              </h1>
+              <p>Suktail, Gopalgang Sadar, Gopalgang</p>
+            </div>
+          </div>
+
+          <ul class="space-y-2 text-center md:space-y-0 mt-2 md:mt-0 md:gap-6">
+            <li>
+              <a href="#" class="text-white text-lg"> System login </a>
+            </li>
+            <li>
+              <a href="#" class="registration-cta text-lg"> রেজিষ্ট্রশন </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="navbar md:block hidden bg-gray-100 shadow-md">
+      <div class="container mx-auto max-w-screen-xl">
+        <!-- Navigation Links -->
+        <ul class="nav-links flex items-center justify-center gap-10 py-4">
+          <li><a href="https://upms.jatri24.com">হোম </a></li>
+          <li><a href="#">আমাদের সম্পর্কে</a></li>
+          <li><a href="#">ইউনিয়ন আইন</a></li>
+          <li><a href="https://upms.jatri24.com/allproject">প্রকল্প</a></li>
+          <li><a href="#">নোটিশ</a></li>
+
+          <li class="relative list-none">
+            <input type="checkbox" id="dropdown-toggle" class="peer hidden" />
+            <label
+              for="dropdown-toggle"
+              class="flex items-center px-3 py-2 font-medium cursor-pointer select-none"
+            >
+              <span>অন্যান্য</span>
+            </label>
+
+            <svg
+              class="absolute right-[-6px] top-3 h-4 w-4 text-gray-500 transition-transform duration-200 peer-checked:rotate-180"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+
+            <!-- dropdown -->
+            <ul
+              class="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-md opacity-0 invisible transition duration-200 ease-out peer-checked:opacity-100 peer-checked:visible z-50"
+            >
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-700 rounded-t-md"
+                >
+                  আবেদনের নিয়ম
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-700 rounded-b-md"
+                >
+                  সনদ প্রাপ্তির নিয়ম
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li><a href="#">ছবির গ্যালারী</a></li>
+          <li><a href="#">স্বাধীনতার সুবর্ণজয়ন্তী কর্নার</a></li>
+          <!--<li><a class="btn btn-outline-success application-link"  href="https://upms.jatri24.com/application">আবেদন করুন</a></li>-->
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Navbar -->
+    <nav class="navbar md:hidden bg-white shadow-md relative">
+      <div
+        id="mobile-menu"
+        class="fixed top-0 left-0 h-full w-72 bg-white text-gray-900 transform -translate-x-full transition-transform duration-300 ease-in-out z-50 shadow-lg"
+      >
+        <div class="p-4 space-y-2">
+          <!-- Mobile Nav Links -->
+          <a
+            href="https://upms.jatri24.com"
+            class="block px-4 py-2 hover:bg-gray-100 rounded"
+          >
+            হোম
+          </a>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded">
+            আমাদের সম্পর্কে
+          </a>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded">
+            ইউনিয়ন আইন
+          </a>
+          <a
+            href="https://upms.jatri24.com/allproject"
+            class="block px-4 py-2 hover:bg-gray-100 rounded"
+          >
+            প্রকল্প
+          </a>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded">
+            নোটিশ
+          </a>
+
+          <!-- Dropdown: অন্যান্য -->
+          <details class="px-2">
+            <summary
+              class="flex justify-between items-center px-2 py-2 cursor-pointer bg-gray-100 rounded hover:bg-gray-200"
+            >
+              অন্যান্য
+              <svg
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 text-gray-500 transition-transform duration-200"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 
+              11.94l3.72-3.72a.75.75 0 1 1 
+              1.06 1.06l-4.25 4.25a.75.75 0 
+              0 1-1.06 0L5.22 9.28a.75.75 
+              0 0 1 0-1.06Z"
+                />
+              </svg>
+            </summary>
+            <div class="mt-2 ml-4 space-y-1">
+              <a
+                href="#"
+                class="block px-2 py-1 text-sm hover:bg-gray-100 rounded"
+              >
+                আবেদনের নিয়ম
+              </a>
+              <a
+                href="#"
+                class="block px-2 py-1 text-sm hover:bg-gray-100 rounded"
+              >
+                সনদ প্রাপ্তির নিয়ম
+              </a>
+            </div>
+          </details>
+
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded">
+            ছবির গ্যালারী
+          </a>
+          <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded">
+            স্বাধীনতার সুবর্ণজয়ন্তী কর্নার
+          </a>
+
+          <!-- Optional CTA Button -->
+          <a
+            href="https://upms.jatri24.com/application"
+            class="block text-center bg-gradient-to-r from-green-400 to-green-500 text-black font-bold py-2 rounded shadow hover:from-green-300 hover:to-green-400"
+          >
+            আবেদন করুন
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- main container goes here -->
+    <main class="container mx-auto max-w-screen-xl p-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-1">
+        <div class="md:col-span-8 col-span-1">
+          <div
+            class="splide h-[400px] border border-gray-800"
+            id="image-carousel"
+          >
+            <div class="splide__track">
+              <ul class="splide__list">
+                <li class="splide__slide flex justify-center">
+                  <img
+                    src="/assets/images/carousel-umage-1.jpg"
+                    alt="upozila parishad"
+                    class="h-[400px] w-full object-cover"
+                  />
+                </li>
+                <li class="splide__slide flex justify-center">
+                  <img
+                    src="/assets/images/carousel-umage-2.jpg"
+                    alt="upozila parishad"
+                    class="h-[400px] w-full object-cover"
+                  />
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="border border-green-600 overflow-hidden relative bg-white mt-1"
+          >
+            <div
+              class="absolute left-0 top-0 h-full flex items-center px-3 bg-green-600 text-white text-sm font-semibold z-10"
+            >
+              নোটিশ
+            </div>
+            <div
+              class="whitespace-nowrap animate-marquee text-green-700 pl-24 py-2 text-sm font-semibold"
+            >
+              এই সাইটটি নির্মাণাধীন আছে। শীঘ্রই সকল সেবা চালু হবে। ধন্যবাদ।
+            </div>
+          </div>
+
+          <section
+            class="border border-green-600 overflow-hidden relative bg-white mt-1"
+          >
+            <h2
+              class="text-xl md:text-base font-bold text-white mb-6 bg-green-600 p-2"
+            >
+              চেয়ারম্যানের বক্তব্য
+            </h2>
+            <div class="max-w-4xl mx-auto text-start p-4">
+              <p
+                class="text-gray-700 text-base md:text-lg leading-relaxed mb-4"
+              >
+                প্রিয় এলাকাবাসী, আপনাদের সবার সহযোগিতা ও ভালোবাসায় আজ আমাদের
+                ইউনিয়ন পরিষদ একটি উন্নত ও আধুনিক প্রশাসনিক কাঠামো গড়ে তুলতে
+                সক্ষম হয়েছে। জনসাধারণের চাহিদা ও প্রত্যাশা পূরণে আমরা সর্বদা
+                সচেষ্ট থাকব। প্রিয় এলাকাবাসী, আপনাদের সবার সহযোগিতা ও
+                ভালোবাসায় আজ আমাদের ইউনিয়ন পরিষদ একটি উন্নত ও আধুনিক প্রশাসনিক
+                কাঠামো গড়ে তুলতে সক্ষম হয়েছে। জনসাধারণের চাহিদা ও প্রত্যাশা
+                পূরণে আমরা সর্বদা সচেষ্ট থাকব। প্রিয় এলাকাবাসী, আপনাদের সবার
+                সহযোগিতা ও ভালোবাসায় আজ আমাদের ইউনিয়ন পরিষদ একটি উন্নত ও
+                আধুনিক প্রশাসনিক কাঠামো গড়ে তুলতে সক্ষম হয়েছে। জনসাধারণের
+                চাহিদা ও প্রত্যাশা পূরণে আমরা সর্বদা সচেষ্ট থাকব। প্রিয়
+                এলাকাবাসী, আপনাদের সবার সহযোগিতা ও ভালোবাসায় আজ আমাদের ইউনিয়ন
+                পরিষদ একটি উন্নত ও আধুনিক প্রশাসনিক কাঠামো গড়ে তুলতে সক্ষম
+                হয়েছে। জনসাধারণের চাহিদা ও প্রত্যাশা পূরণে আমরা সর্বদা সচেষ্ট
+                থাকব। প্রিয় এলাকাবাসী, আপনাদের সবার সহযোগিতা ও ভালোবাসায় আজ
+                আমাদের ইউনিয়ন পরিষদ একটি উন্নত ও আধুনিক প্রশাসনিক কাঠামো গড়ে
+                তুলতে সক্ষম হয়েছে। জনসাধারণের চাহিদা ও প্রত্যাশা পূরণে আমরা
+                সর্বদা সচেষ্ট থাকব।
+              </p>
+
+              <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                আমাদের ইউনিয়নের উন্নয়ন কার্যক্রমে জনগণের অংশগ্রহণ নিশ্চিত করাই
+                মূল লক্ষ্য। শিক্ষা, স্বাস্থ্য, অবকাঠামো উন্নয়ন ও তথ্য
+                প্রযুক্তির সর্বোচ্চ ব্যবহার করে আমরা একসাথে একটি সুন্দর ও
+                সমৃদ্ধশালী ইউনিয়ন গড়ে তুলতে চাই। আপনাদের অব্যাহত সমর্থন ও
+                সহযোগিতা কামনা করছি।
+              </p>
+
+              <div class="mt-8">
+                <h3
+                  class="text-2xl md:text-3xl font-semibold text-green-700 mb-3"
+                >
+                  আমাদের ভিশন
+                </h3>
+                <p class="text-gray-700 text-lg md:text-xl leading-relaxed">
+                  একটি স্বচ্ছ, জবাবদিহিমূলক এবং প্রযুক্তি-নির্ভর প্রশাসনিক
+                  কাঠামো গঠন করা, যেখানে প্রতিটি নাগরিক সমান অধিকার ও সুযোগ ভোগ
+                  করবে এবং উন্নয়নের সুফল সরাসরি জনগণের কাছে পৌঁছে যাবে।
+                </p>
+              </div>
+
+              <!-- Mission -->
+              <div class="mt-8">
+                <h3
+                  class="text-2xl md:text-3xl font-semibold text-green-700 mb-3"
+                >
+                  আমাদের মিশন
+                </h3>
+                <p class="text-gray-700 text-lg md:text-xl leading-relaxed">
+                  শিক্ষা, স্বাস্থ্য, অবকাঠামো উন্নয়ন, কৃষি এবং তথ্য প্রযুক্তি
+                  ক্ষেত্রে আধুনিক সেবা প্রদান করা। জনগণের সক্রিয় অংশগ্রহণ
+                  নিশ্চিত করে দারিদ্র্য হ্রাস, কর্মসংস্থান সৃষ্টি এবং টেকসই
+                  উন্নয়নের মাধ্যমে একটি সমৃদ্ধশালী ইউনিয়ন গড়ে তোলা।
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="overflow-hidden relative bg-white mt-2">
+            <div
+              class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+              <!-- Card 1 -->
+              <div class="border border-black bg-white shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                  আমাদের সম্পর্কে
+                </h3>
+                <div class="flex items-start gap-3">
+                  <!-- Icon -->
+                  <div class="text-green-600">
+                    <!-- demo icon (replace with your own image or SVG) -->
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-12 w-12"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 2L2 7v2h20V7l-10-5zm0 5a3 3 0 00-3 3v1H6v8h12v-8h-3V10a3 3 0 00-3-3z"
+                      />
+                    </svg>
+                  </div>
+                  <!-- Links -->
+                  <ul class="text-blue-700 space-y-2">
+                    <li>
+                      <a href="#" class="hover:underline">জেলা প্রশাসক</a>
+                    </li>
+                    <li>
+                      <a href="#" class="hover:underline"
+                        >অতিরিক্ত জেলা প্রশাসক (এল.এ)</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="hover:underline"
+                        >ভূমি অধিগ্রহণ কর্মকর্তাবৃন্দ</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="hover:underline"
+                        >কানুনগো ও সার্ভেয়ারবৃন্দ</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="border border-black bg-white shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                  ভূমি অধিগ্রহণ সেবা
+                </h3>
+                <div class="flex items-start gap-3">
+                  <!-- Icon -->
+                  <div class="text-purple-600">
+                    <!-- demo icon (replace with your own image or SVG) -->
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-12 w-12"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                    </svg>
+                  </div>
+                  <!-- Links -->
+                  <ul class="text-blue-700 space-y-2">
+                    <li><a href="#" class="hover:underline">ফি লিস্ট</a></li>
+                    <li>
+                      <a href="#" class="hover:underline"
+                        >ক্ষতিপূরণ প্রাপ্তির আবেদন যাচাই</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#" class="hover:underline">আবেদনের নিয়মাবলী</a>
+                    </li>
+                    <li>
+                      <a href="#" class="hover:underline">অভিযোগ ও মতামত</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="md:col-span-4 col-span-1 text-white">
+          <div class="bg-[#20da1e]">
+            <div class="text-center text-white bg-green-700 py-2">
+              <p>চেয়ারম্যান</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 p-1">
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-full object-cover"
+                  alt="chairman"
+                />
+              </div>
+
+              <div class="flex flex-col justify-center">
+                <h2 class="text-start text-xl font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-start">চেয়ারম্যান</p>
+                <p class="text-start text-xs">সুকতৈল ইউনিয়ন পরিষদ</p>
+                <p class="text-start text-xs">গোপালগঞ্জ সদর, গোপালগঞ্জ</p>
+                <div>
+                  <strong>মেয়াদকাল</strong>
+                  <span>২০২৫ থেকে ২০৩০</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#20da1e] mt-1">
+            <div class="text-center text-white bg-green-700 py-2">
+              <p>মেম্বার</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 p-1">
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">১ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">২ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৩ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৪ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৫ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৬ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৭ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৮ নং ওয়ার্ড</p>
+              </div>
+
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="chairman"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোঃ আব্দুল কাদের
+                </h2>
+                <p class="text-center">৯ নং ওয়ার্ড</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#20da1e] mt-1">
+            <div class="text-center text-white bg-green-700 py-2">
+              <p>সংরক্ষিত মহিলা সদস্য</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 p-1">
+              <!-- Reserved Seat 1 (Ward 1–3) -->
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="reserved-women-member"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোসাঃ আসমা খাতুন
+                </h2>
+                <p class="text-center">১–৩ নং ওয়ার্ড</p>
+              </div>
+
+              <!-- Reserved Seat 2 (Ward 4–6) -->
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="reserved-women-member"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোসাঃ রোকসানা বেগম
+                </h2>
+                <p class="text-center">৪–৬ নং ওয়ার্ড</p>
+              </div>
+
+              <!-- Reserved Seat 3 (Ward 7–9) -->
+              <div>
+                <img
+                  src="/assets/images/person-avatar.png"
+                  class="w-60 h-60 object-cover"
+                  alt="reserved-women-member"
+                />
+                <h2 class="text-center text-sm font-semibold mt-2">
+                  মোসাঃ শিরিন আক্তার
+                </h2>
+                <p class="text-center">৭–৯ নং ওয়ার্ড</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-gray-300 py-3 px-4">
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-800"
+      >
+        <!-- Left side -->
+        <p class="mb-2 md:mb-0">
+          © 2024 All rights reserved by
+          <span class="font-medium">LA Section Dhaka</span>
+        </p>
+
+        <!-- Right side -->
+        <p>
+          Design &amp; Maintained by
+          <a href="#" class="text-blue-600 hover:underline">Lorem</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Splide JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="../assets/js/navbar.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        new Splide("#image-carousel", {
+          type: "loop",
+          perPage: 1,
+          gap: "1rem",
+          autoplay: false,
+          pagination: false,
+        }).mount();
+      });
+    </script>
+  </body>
+</html>
